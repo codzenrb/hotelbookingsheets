@@ -1,0 +1,170 @@
+<!-- filepath: /hotel-booking-vercel/hotel-booking-vercel/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Hotel — Booking</title>
+    <style>
+        /* subtle animated background shapes + gradient ring for the card */
+        .bg-anim {
+            position: absolute;
+            inset: -20%;
+            background: radial-gradient(closest-side at 10% 20%, rgba(99, 102, 241, 0.16), transparent 10%),
+                radial-gradient(closest-side at 80% 80%, rgba(16, 185, 129, 0.12), transparent 10%),
+                radial-gradient(closest-side at 50% 10%, rgba(239, 68, 68, 0.06), transparent 12%);
+            filter: blur(40px);
+            transform: translateZ(0);
+            animation: float 12s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-20px) scale(1.02);
+            }
+
+            100% {
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* decorative gradient border */
+        .card-ring {
+            position: absolute;
+            inset: -2px;
+            border-radius: 1rem;
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.25), rgba(59, 130, 246, 0.18), rgba(16, 185, 129, 0.12));
+            z-index: -1;
+            filter: blur(18px);
+            opacity: 0.9;
+        }
+
+        /* compact input reset for consistent appearance */
+        .form-input {
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        /* accessible focus outline using subtle glow */
+        .focus-glow:focus {
+            outline: none;
+            box-shadow: 0 6px 18px rgba(59, 130, 246, 0.14), 0 0 0 4px rgba(59, 130, 246, 0.06) inset;
+        }
+
+        /* small toast */
+        .toast {
+            transition: opacity .28s ease, transform .28s ease;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen min-w-screen bg-gradient-to-br from-[#071425] via-[#081729] to-[#0b1b2a] text-slate-200 antialiased relative flex items-center justify-center p-6">
+    <div class="bg-anim rounded-3xl"></div>
+
+    <main class="relative w-full max-w-3xl">
+        <section class="mx-auto relative">
+            <div class="card-ring rounded-2xl"></div>
+
+            <div class="bg-white/4 backdrop-blur-md border border-white/8 rounded-2xl shadow-2xl p-8 md:p-10 relative overflow-hidden">
+                <header class="mb-6">
+                    <h1 class="text-2xl font-semibold tracking-tight">Book a Room</h1>
+                    <p class="text-sm text-slate-300 mt-1">Quick booking form — safe & secure.</p>
+                </header>
+
+                <form id="bookingForm" method="post" name="bhaktibooking" class="space-y-4" autocomplete="off" novalidate>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="flex flex-col text-sm">
+                            <span class="mb-2 text-slate-200">Full name</span>
+                            <input name="name" required type="text" placeholder="Customer Name" class="form-input focus-glow bg-white/6 placeholder:text-slate-400 text-slate-100 rounded-lg px-4 py-3 border border-white/6 transition focus:ring-0" />
+                        </label>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="flex flex-col text-sm">
+                            <span class="mb-2 text-slate-200">Phone</span>
+                            <input name="phone" type="tel" inputmode="tel" placeholder="phone number" maxlength="10" pattern="[0-9]{10}" required class="form-input focus-glow bg-white/6 placeholder:text-slate-400 text-slate-100 rounded-lg px-4 py-3 border border-white/6 transition focus:ring-0" />
+                        </label>
+
+                        <label class="flex flex-col text-sm">
+                            <span class="mb-2 text-slate-200">Room type</span>
+                            <select name="room" class="form-input focus-glow bg-white/6 text-slate-100 rounded-lg px-4 py-3 border border-white/6">
+                                <option class="text-black" value="2-Bed">2-Bed</option>
+                                <option class="text-black" value="3-Bed">3-Bed</option>
+                                <option class="text-black" value="4-Bed">4-Bed</option>
+                                <option class="text-black" value="5-Bed">5-Bed</option>
+                                <option class="text-black" value="6-Bed">6-Bed</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="flex flex-col text-sm">
+                            <span class="mb-2 text-slate-200">Check-in</span>
+                            <input name="checkin" required type="date" class="form-input focus-glow bg-white/6 placeholder:text-slate-400 text-slate-100 rounded-lg px-4 py-3 border border-white/6" />
+                        </label>
+
+                        <label class="flex flex-col text-sm">
+                            <span class="mb-2 text-slate-200">Check-out</span>
+                            <input name="checkout" required type="date" class="form-input focus-glow bg-white/6 placeholder:text-slate-400 text-slate-100 rounded-lg px-4 py-3 border border-white/6" />
+                        </label>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="flex flex-col text-sm">
+                            <span class="mb-2 text-slate-200">Rate per day (in Rs.)</span>
+                            <input name="price" required type="number" inputmode="numeric" min="0" step="500" class="form-input focus-glow bg-white/6 placeholder:text-slate-400 text-slate-100 rounded-lg px-4 py-3 border border-white/6" />
+                        </label>
+                    </div>
+
+                    <label class="flex flex-col text-sm">
+                        <span class="mb-2 text-slate-200">Special requests (optional)</span>
+                        <textarea name="notes" rows="3" placeholder="Any preferences or requests..." class="form-input focus-glow bg-white/6 placeholder:text-slate-400 text-slate-100 rounded-lg px-4 py-3 border border-white/6 resize-y"></textarea>
+                    </label>
+
+                    <div class="flex items-center justify-between gap-3 pt-2">
+                        <div class="flex gap-3">
+                            <button type="submit" class="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-500 to-cyan-400 hover:from-indigo-600 hover:to-cyan-500 text-slate-900 font-semibold px-4 py-2 rounded-lg shadow-md transition transform hover:-translate-y-0.5">
+                                <svg class="w-4 h-4 opacity-90" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                Book
+                            </button>
+
+                            <button type="reset" class="inline-flex items-center gap-2 border border-white/8 text-slate-200 px-4 py-2 rounded-lg hover:bg-white/4 transition">
+                                Reset
+                            </button>
+                        </div>
+
+                        <p class="text-xs text-slate-400">We protect your data — no spam.</p>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast fixed bottom-6 right-6 bg-white/6 text-slate-100 px-4 py-2 rounded-lg shadow-lg opacity-0 pointer-events-none">
+        Booking submitted
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbw3kyGzySFRbM8o0vW-YLlz7p-48Imjm30kAZ0E5YwHMI2vOzvmpV3h6hKvHxMzqBxLDA/exec'
+        const form = document.forms['bhaktibooking']
+
+        form.addEventListener('submit', e => {
+            e.preventDefault()
+            fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+                .then(response => alert("Thanks for Contacting us..! We Will Contact You Soon..."))
+                .catch(error => console.error('Error!', error.message))
+        })
+    </script>
+</body>
+
+</html>
